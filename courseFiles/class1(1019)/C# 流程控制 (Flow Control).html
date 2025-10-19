@@ -1,0 +1,2320 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>C# 流程控制 (Flow Control).md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+code {
+   background: #f2f2f2;
+   color: #007acc;
+   border-radius: 3px;
+   padding: 2px 4px;
+   font-family: 'Consolas', 'Courier New', monospace;
+}
+/* 語法高亮 */
+.token.comment, .hljs-comment { color: #6A9955; }
+.token.keyword, .hljs-keyword { color: #0000ff; }
+.token.string, .hljs-string { color: #a31515; }
+.token.number, .hljs-number { color: #098658; }
+.token.function, .hljs-function { color: #795e26; }
+.token.variable, .hljs-variable { color: #001080; }
+.token.class-name, .hljs-title.class_ { color: #267f99; }
+pre, code {
+   break-inside: avoid !important;
+   page-break-inside: avoid !important;
+}
+
+/* ------------- 標題樣式 ------------- */
+/* h1( # ): 大標題，深藍色，灰色底線 */
+h1 {
+  color: #007acc;
+  border-bottom: 2px solid #e5e5e5;
+  padding-bottom: 8px;
+  margin-top: 40px;
+  margin-bottom: 24px;
+  font-size: 3.1em;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* h2( ## ): 次標，深灰底線，底色淺灰 */
+h2 {
+  color: #2d2d2d;
+  border-bottom: 1px solid #efefef;
+  background: #fafafa;
+  padding: 6px 0 4px 6px;
+  margin-top: 32px;
+  margin-bottom: 16px;
+  font-size: 2.1em;
+  font-weight: 600;
+}
+
+/* h3( ### ): 小標，強化字重，左邊藍槓 */
+h3 {
+  color: #434343;
+  font-weight: 500;
+  margin-top: 24px;
+  margin-bottom: 10px;
+  font-size: 1.8em;
+  border-left: 4px solid #71afef;
+  padding-left: 10px;
+  background: #f5f8fa;
+}
+
+/* 更明顯醒目的分頁線 */
+.pagebreak {
+  page-break-before: always;
+  border: none;
+  margin: 48px 0 48px 0;
+  height: 0;
+  position: relative;
+  width: 100%;
+}
+.pagebreak::after {
+  content: "——— 分頁 ——–";
+  display: block;
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 1.15em;
+  color: #ffffff;
+  background: #007acc;
+  font-weight: bold;
+  letter-spacing: 4px;
+  padding: 8px 0;
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(0,122,204,0.07);
+  /* 線上方再加藍色粗線 */
+  border-top: 7px solid #007acc;
+}
+
+/* hr 作為分隔線也加粗、加色 */
+hr {
+  border: none !important;
+  border-top: 6px solid #8ecaff !important;
+  margin: 48px 0 48px 0 !important;
+  border-radius: 3px;
+  height: 0 !important;
+}
+p,li{
+  font-size: 1.2em;
+}
+
+
+
+</style>
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="c-%E6%B5%81%E7%A8%8B%E6%8E%A7%E5%88%B6-flow-control">C# 流程控制 (Flow Control)</h1>
+<h2 id="%E4%BB%80%E9%BA%BC%E6%98%AF%E6%B5%81%E7%A8%8B%E6%8E%A7%E5%88%B6">什麼是流程控制</h2>
+<p><strong>定義：</strong></p>
+<ul>
+<li>流程控制 (Flow Control) 是指控制程式執行的順序和路徑</li>
+<li>讓程式能夠根據不同條件做出不同的決策</li>
+<li>是程式設計中非常重要的概念</li>
+</ul>
+<p><strong>為什麼需要流程控制：</strong></p>
+<ul>
+<li>程式需要根據不同情況執行不同的動作</li>
+<li>例如：判斷成績是否及格、判斷年齡是否成年</li>
+<li>讓程式更加靈活和智慧</li>
+</ul>
+<p><strong>主要的流程控制結構：</strong></p>
+<ol>
+<li>
+<p><strong>選擇結構 (Selection)</strong>：根據條件選擇執行哪段程式碼</p>
+<ul>
+<li>if 陳述式</li>
+<li>if-else 陳述式</li>
+<li>if-else if-else 陳述式</li>
+<li>switch 陳述式</li>
+</ul>
+</li>
+<li>
+<p><strong>迴圈結構 (Loop)</strong>：重複執行某段程式碼</p>
+<ul>
+<li>for 迴圈</li>
+<li>while 迴圈</li>
+<li>do-while 迴圈</li>
+</ul>
+</li>
+</ol>
+<p>本章節將詳細介紹選擇結構中的 <strong>if-else 陳述式</strong>。</p>
+<hr>
+<h2 id="if-%E5%9F%BA%E6%9C%AC%E8%AA%9E%E6%B3%95">if 基本語法</h2>
+<h3 id="%E5%96%AE%E4%B8%80-if-%E9%99%B3%E8%BF%B0%E5%BC%8F">單一 if 陳述式</h3>
+<p><strong>語法：</strong></p>
+<pre class="hljs"><code><div>if (條件)
+{
+    // 當條件為 true 時執行的程式碼
+}
+</div></code></pre>
+<p><strong>說明：</strong></p>
+<ul>
+<li><code>if</code> 是關鍵字，表示條件判斷的開始</li>
+<li>條件必須放在小括號 <code>()</code> 內</li>
+<li>條件的結果必須是布林值（true 或 false）</li>
+<li>當條件為 true 時，執行大括號 <code>{}</code> 內的程式碼</li>
+<li>當條件為 false 時，跳過大括號內的程式碼</li>
+</ul>
+<p><strong>流程圖概念：</strong></p>
+<pre class="hljs"><code><div>開始 → 判斷條件 → 是(true) → 執行程式碼 → 繼續
+                ↓
+                否(false) → 繼續
+</div></code></pre>
+<hr>
+<h2 id="if-%E5%9F%BA%E6%9C%AC%E7%AF%84%E4%BE%8B">if 基本範例</h2>
+<p><strong>範例程式工作目的：</strong>
+判斷一個數字是否大於 10。</p>
+<p><strong>需要的物件與步驟：</strong></p>
+<ol>
+<li>宣告整數變數</li>
+<li>使用 if 陳述式判斷條件</li>
+<li>當條件成立時輸出訊息</li>
+</ol>
+<pre class="hljs"><code><div><span class="hljs-keyword">int</span> number = <span class="hljs-number">15</span>;
+
+<span class="hljs-keyword">if</span> (number &gt; <span class="hljs-number">10</span>)
+{
+    Console.WriteLine(<span class="hljs-string">"這個數字大於 10"</span>);
+}
+
+Console.WriteLine(<span class="hljs-string">"程式結束"</span>);
+</div></code></pre>
+<p><strong>執行結果：</strong></p>
+<pre class="hljs"><code><div>這個數字大於 10
+程式結束
+</div></code></pre>
+<p><strong>程式說明：</strong></p>
+<ul>
+<li>宣告變數 <code>number</code> 並賦值 15</li>
+<li><code>if (number &gt; 10)</code> 判斷 15 是否大於 10</li>
+<li>因為 15 &gt; 10 為 true，所以執行大括號內的程式碼</li>
+<li>輸出「這個數字大於 10」</li>
+<li>無論條件是否成立，都會執行 if 之後的程式碼</li>
+<li>最後輸出「程式結束」</li>
+</ul>
+<hr>
+<h2 id="if-%E7%AF%84%E4%BE%8B%E6%A2%9D%E4%BB%B6%E4%B8%8D%E6%88%90%E7%AB%8B">if 範例（條件不成立）</h2>
+<p><strong>範例程式工作目的：</strong>
+示範當條件不成立時的執行流程。</p>
+<p><strong>需要的物件與步驟：</strong></p>
+<ol>
+<li>宣告整數變數，賦予較小的值</li>
+<li>使用 if 陳述式判斷</li>
+<li>觀察程式執行結果</li>
+</ol>
+<pre class="hljs"><code><div><span class="hljs-keyword">int</span> number = <span class="hljs-number">5</span>;
+
+Console.WriteLine(<span class="hljs-string">"開始判斷"</span>);
+
+<span class="hljs-keyword">if</span> (number &gt; <span class="hljs-number">10</span>)
+{
+    Console.WriteLine(<span class="hljs-string">"這個數字大於 10"</span>);
+}
+
+Console.WriteLine(<span class="hljs-string">"程式結束"</span>);
+</div></code></pre>
+<p><strong>執行結果：</strong></p>
+<pre class="hljs"><code><div>開始判斷
+程式結束
+</div></code></pre>
+<p><strong>程式說明：</strong></p>
+<ul>
+<li>變數 <code>number</code> 的值是 5</li>
+<li><code>if (number &gt; 10)</code> 判斷 5 是否大於 10</li>
+<li>因為 5 &gt; 10 為 false，所以<strong>不執行</strong>大括號內的程式碼</li>
+<li>直接跳過 if 區塊</li>
+<li>繼續執行 if 之後的程式碼，輸出「程式結束」</li>
+<li>注意：「這個數字大於 10」並沒有被輸出</li>
+</ul>
+<hr>
+<h2 id="if-else-%E5%9F%BA%E6%9C%AC%E8%AA%9E%E6%B3%95">if-else 基本語法</h2>
+<h3 id="if-else-%E9%99%B3%E8%BF%B0%E5%BC%8F">if-else 陳述式</h3>
+<p><strong>語法：</strong></p>
+<pre class="hljs"><code><div>if (條件)
+{
+    // 當條件為 true 時執行
+}
+else
+{
+    // 當條件為 false 時執行
+}
+</div></code></pre>
+<p><strong>說明：</strong></p>
+<ul>
+<li><code>else</code> 是關鍵字，表示「否則」的意思</li>
+<li>當 if 的條件為 false 時，執行 else 區塊的程式碼</li>
+<li>if 和 else 只會執行其中一個區塊</li>
+<li>else 後面不需要條件，因為它代表「其他所有情況」</li>
+</ul>
+<p><strong>流程圖概念：</strong></p>
+<pre class="hljs"><code><div>開始 → 判斷條件 → 是(true) → 執行 if 區塊 → 繼續
+                ↓
+                否(false) → 執行 else 區塊 → 繼續
+</div></code></pre>
+<hr>
+<h2 id="if-else-%E5%9F%BA%E6%9C%AC%E7%AF%84%E4%BE%8B">if-else 基本範例</h2>
+<p><strong>範例程式工作目的：</strong>
+判斷一個數字是正數還是負數或零。</p>
+<p><strong>需要的物件與步驟：</strong></p>
+<ol>
+<li>宣告整數變數</li>
+<li>使用 if-else 判斷數字是否大於 0</li>
+<li>輸出對應的訊息</li>
+</ol>
+<pre class="hljs"><code><div><span class="hljs-keyword">int</span> number = <span class="hljs-number">-5</span>;
+
+<span class="hljs-keyword">if</span> (number &gt; <span class="hljs-number">0</span>)
+{
+    Console.WriteLine(<span class="hljs-string">"這是正數"</span>);
+}
+<span class="hljs-keyword">else</span>
+{
+    Console.WriteLine(<span class="hljs-string">"這是負數或零"</span>);
+}
+
+Console.WriteLine(<span class="hljs-string">"判斷完成"</span>);
+</div></code></pre>
+<p><strong>執行結果：</strong></p>
+<pre class="hljs"><code><div>這是負數或零
+判斷完成
+</div></code></pre>
+<p><strong>程式說明：</strong></p>
+<ul>
+<li>變數 <code>number</code> 的值是 -5</li>
+<li><code>if (number &gt; 0)</code> 判斷 -5 是否大於 0</li>
+<li>因為 -5 &gt; 0 為 false，所以執行 else 區塊</li>
+<li>輸出「這是負數或零」</li>
+<li>if 區塊的「這是正數」不會被執行</li>
+<li>最後輸出「判斷完成」</li>
+</ul>
+<hr>
+<h2 id="if-else-if-else-%E5%9F%BA%E6%9C%AC%E8%AA%9E%E6%B3%95">if-else if-else 基本語法</h2>
+<h3 id="%E5%A4%9A%E9%87%8D%E6%A2%9D%E4%BB%B6%E5%88%A4%E6%96%B7">多重條件判斷</h3>
+<p><strong>語法：</strong></p>
+<pre class="hljs"><code><div>if (條件1)
+{
+    // 當條件1為 true 時執行
+}
+else if (條件2)
+{
+    // 當條件1為 false 且條件2為 true 時執行
+}
+else if (條件3)
+{
+    // 當條件1、條件2都為 false 且條件3為 true 時執行
+}
+else
+{
+    // 當所有條件都為 false 時執行
+}
+</div></code></pre>
+<p><strong>說明：</strong></p>
+<ul>
+<li><code>else if</code> 用於檢查多個條件</li>
+<li>可以有多個 else if 區塊</li>
+<li>條件會從上到下依序檢查</li>
+<li>只要有一個條件成立，就執行對應的區塊，然後跳出整個 if-else 結構</li>
+<li>最後的 else 是可選的，代表所有條件都不成立時的處理</li>
+</ul>
+<hr>
+<h2 id="if-else-if-else-%E5%9F%B7%E8%A1%8C%E6%B5%81%E7%A8%8B">if-else if-else 執行流程</h2>
+<p><strong>重要觀念：</strong></p>
+<ol>
+<li>
+<p><strong>由上而下檢查</strong></p>
+<ul>
+<li>從第一個 if 開始，依序往下檢查每個條件</li>
+<li>找到第一個為 true 的條件就執行，然後結束</li>
+</ul>
+</li>
+<li>
+<p><strong>只執行一個區塊</strong></p>
+<ul>
+<li>即使多個條件都為 true，也只執行第一個成立的區塊</li>
+<li>執行完就離開整個 if-else 結構</li>
+</ul>
+</li>
+<li>
+<p><strong>else 的作用</strong></p>
+<ul>
+<li>else 是「以上都不是」的情況</li>
+<li>可以省略，但建議保留以處理預期外的情況</li>
+</ul>
+</li>
+</ol>
+<p><strong>流程圖概念：</strong></p>
+<pre class="hljs"><code><div>開始 → 條件1? → 是 → 執行區塊1 → 結束
+         ↓
+         否 → 條件2? → 是 → 執行區塊2 → 結束
+                ↓
+                否 → 條件3? → 是 → 執行區塊3 → 結束
+                       ↓
+                       否 → 執行 else 區塊 → 結束
+</div></code></pre>
+<hr>
+<h2 id="if-else-if-else-%E5%9F%BA%E6%9C%AC%E7%AF%84%E4%BE%8B">if-else if-else 基本範例</h2>
+<p><strong>範例程式工作目的：</strong>
+根據分數判斷等級（A、B、C、D、F）。</p>
+<p><strong>需要的物件與步驟：</strong></p>
+<ol>
+<li>宣告整數變數存放分數</li>
+<li>使用多重 if-else if-else 判斷分數範圍</li>
+<li>輸出對應的等級</li>
+</ol>
+<pre class="hljs"><code><div><span class="hljs-keyword">int</span> score = <span class="hljs-number">85</span>;
+
+Console.WriteLine(<span class="hljs-string">"分數："</span> + score);
+
+<span class="hljs-keyword">if</span> (score &gt;= <span class="hljs-number">90</span>)
+{
+    Console.WriteLine(<span class="hljs-string">"等級：A"</span>);
+}
+<span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (score &gt;= <span class="hljs-number">80</span>)
+{
+    Console.WriteLine(<span class="hljs-string">"等級：B"</span>);
+}
+<span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (score &gt;= <span class="hljs-number">70</span>)
+{
+    Console.WriteLine(<span class="hljs-string">"等級：C"</span>);
+}
+<span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (score &gt;= <span class="hljs-number">60</span>)
+{
+    Console.WriteLine(<span class="hljs-string">"等級：D"</span>);
+}
+<span class="hljs-keyword">else</span>
+{
+    Console.WriteLine(<span class="hljs-string">"等級：F"</span>);
+}
+
+Console.WriteLine(<span class="hljs-string">"評分完成"</span>);
+</div></code></pre>
+<hr>
+<h2 id="if-else-if-else-%E7%AF%84%E4%BE%8B%E8%AA%AA%E6%98%8E">if-else if-else 範例說明</h2>
+<p><strong>執行結果：</strong></p>
+<pre class="hljs"><code><div>分數：85
+等級：B
+評分完成
+</div></code></pre>
+<p><strong>程式說明：</strong></p>
+<ul>
+<li>分數是 85 分</li>
+<li>第一個條件 <code>score &gt;= 90</code>：85 &gt;= 90 為 false，繼續檢查</li>
+<li>第二個條件 <code>score &gt;= 80</code>：85 &gt;= 80 為 true，執行此區塊</li>
+<li>輸出「等級：B」</li>
+<li>找到符合的條件後，不再檢查後面的 else if 和 else</li>
+<li>後面的條件（&gt;= 70、&gt;= 60）和 else 都不會被執行</li>
+<li>最後輸出「評分完成」</li>
+</ul>
+<p><strong>重要提醒：</strong></p>
+<ul>
+<li>條件的順序很重要！</li>
+<li>要從最嚴格的條件開始寫（從大到小）</li>
+<li>如果先寫 <code>score &gt;= 60</code>，那麼 85 分就會被判定為 D 等級</li>
+</ul>
+<hr>
+<h2 id="%E9%82%8F%E8%BC%AF%E9%81%8B%E7%AE%97%E5%AD%90%E5%9C%A8%E6%A2%9D%E4%BB%B6%E5%88%A4%E6%96%B7%E4%B8%AD%E7%9A%84%E6%87%89%E7%94%A8">邏輯運算子在條件判斷中的應用</h2>
+<h3 id="%E4%BD%BF%E7%94%A8-and--%E9%81%8B%E7%AE%97%E5%AD%90">使用 AND (&amp;&amp;) 運算子</h3>
+<p><strong>用途：</strong></p>
+<ul>
+<li>當需要同時滿足多個條件時使用</li>
+<li>所有條件都為 true，結果才為 true</li>
+</ul>
+<p><strong>範例程式工作目的：</strong>
+判斷一個人是否可以開車（年齡 &gt;= 18 且有駕照）。</p>
+<p><strong>需要的物件與步驟：</strong></p>
+<ol>
+<li>宣告年齡變數和駕照變數</li>
+<li>使用 &amp;&amp; 組合多個條件</li>
+<li>輸出判斷結果</li>
+</ol>
+<pre class="hljs"><code><div><span class="hljs-keyword">int</span> age = <span class="hljs-number">20</span>;
+<span class="hljs-keyword">bool</span> hasLicense = <span class="hljs-literal">true</span>;
+
+Console.WriteLine(<span class="hljs-string">"年齡："</span> + age);
+Console.WriteLine(<span class="hljs-string">"有駕照："</span> + hasLicense);
+
+<span class="hljs-keyword">if</span> (age &gt;= <span class="hljs-number">18</span> &amp;&amp; hasLicense)
+{
+    Console.WriteLine(<span class="hljs-string">"可以開車"</span>);
+}
+<span class="hljs-keyword">else</span>
+{
+    Console.WriteLine(<span class="hljs-string">"不能開車"</span>);
+}
+</div></code></pre>
+<hr>
+<h2 id="and-%E9%81%8B%E7%AE%97%E5%AD%90%E7%AF%84%E4%BE%8B%E8%AA%AA%E6%98%8E">AND 運算子範例說明</h2>
+<p><strong>執行結果：</strong></p>
+<pre class="hljs"><code><div>年齡：20
+有駕照：True
+可以開車
+</div></code></pre>
+<p><strong>程式說明：</strong></p>
+<ul>
+<li>年齡是 20，有駕照（true）</li>
+<li>條件 <code>age &gt;= 18 &amp;&amp; hasLicense</code> 的意思是「年齡 &gt;= 18 且有駕照」</li>
+<li>第一部分 <code>age &gt;= 18</code>：20 &gt;= 18 為 true</li>
+<li>第二部分 <code>hasLicense</code>：true</li>
+<li>true &amp;&amp; true = true，所以條件成立</li>
+<li>輸出「可以開車」</li>
+</ul>
+<p><strong>不同情況：</strong></p>
+<ul>
+<li>如果年齡 &lt; 18：false &amp;&amp; true = false（不能開車）</li>
+<li>如果沒有駕照：true &amp;&amp; false = false（不能開車）</li>
+<li>必須兩個條件都成立才能開車</li>
+</ul>
+<hr>
+<h2 id="%E4%BD%BF%E7%94%A8-or--%E9%81%8B%E7%AE%97%E5%AD%90">使用 OR (||) 運算子</h2>
+<p><strong>用途：</strong></p>
+<ul>
+<li>當只要滿足其中一個條件即可時使用</li>
+<li>至少有一個條件為 true，結果就為 true</li>
+</ul>
+<p><strong>範例程式工作目的：</strong>
+判斷是否為假日（星期六或星期日）。</p>
+<p><strong>需要的物件與步驟：</strong></p>
+<ol>
+<li>宣告變數存放星期幾</li>
+<li>使用 || 判斷是否為週末</li>
+<li>輸出結果</li>
+</ol>
+<pre class="hljs"><code><div><span class="hljs-keyword">int</span> dayOfWeek = <span class="hljs-number">6</span>;
+
+Console.WriteLine(<span class="hljs-string">"今天是星期："</span> + dayOfWeek);
+
+<span class="hljs-keyword">if</span> (dayOfWeek == <span class="hljs-number">6</span> || dayOfWeek == <span class="hljs-number">7</span>)
+{
+    Console.WriteLine(<span class="hljs-string">"今天是假日，可以休息！"</span>);
+}
+<span class="hljs-keyword">else</span>
+{
+    Console.WriteLine(<span class="hljs-string">"今天是平日，要工作或上學"</span>);
+}
+</div></code></pre>
+<hr>
+<h2 id="or-%E9%81%8B%E7%AE%97%E5%AD%90%E7%AF%84%E4%BE%8B%E8%AA%AA%E6%98%8E">OR 運算子範例說明</h2>
+<p><strong>執行結果：</strong></p>
+<pre class="hljs"><code><div>今天是星期：6
+今天是假日，可以休息！
+</div></code></pre>
+<p><strong>程式說明：</strong></p>
+<ul>
+<li>星期幾的變數是 6（代表星期六）</li>
+<li>條件 <code>dayOfWeek == 6 || dayOfWeek == 7</code> 的意思是「星期六或星期日」</li>
+<li>第一部分 <code>dayOfWeek == 6</code>：6 == 6 為 true</li>
+<li>因為第一個條件已經為 true，整個條件就成立了</li>
+<li>不需要再檢查第二部分（這稱為「短路求值」）</li>
+<li>輸出「今天是假日，可以休息！」</li>
+</ul>
+<p><strong>不同情況：</strong></p>
+<ul>
+<li>星期一到五：false || false = false（平日）</li>
+<li>星期六：true || false = true（假日）</li>
+<li>星期日：false || true = true（假日）</li>
+</ul>
+<hr>
+<h2 id="%E7%B7%B4%E7%BF%92%E9%A1%8C-1%E6%AF%94%E8%BC%83%E5%85%A9%E5%80%8B%E6%95%B8%E5%AD%97">練習題 1：比較兩個數字</h2>
+<p><strong>題目說明：</strong>
+讀入兩個整數 x 和 y，選出大的那一個並輸出。</p>
+<p><strong>要求：</strong></p>
+<ul>
+<li>使用 if-else 陳述式</li>
+<li>要考慮兩數相等的情況</li>
+</ul>
+<p><strong>輸入範例 1：</strong></p>
+<pre class="hljs"><code><div>請輸入第一個數字：15
+請輸入第二個數字：20
+</div></code></pre>
+<p><strong>輸出範例 1：</strong></p>
+<pre class="hljs"><code><div>較大的數字是：20
+</div></code></pre>
+<hr>
+<h2 id="%E7%B7%B4%E7%BF%92%E9%A1%8C-2%E8%A8%88%E7%AE%97%E7%B5%95%E5%B0%8D%E5%B7%AE%E5%80%BC">練習題 2：計算絕對差值</h2>
+<p><strong>題目說明：</strong>
+讀入兩個整數 x 和 y，如果 x &gt; y，則輸出 x - y，否則輸出 y - x。
+（也就是輸出兩數差的絕對值）</p>
+<p><strong>要求：</strong></p>
+<ul>
+<li>使用 if-else 陳述式判斷大小</li>
+<li>計算並輸出結果</li>
+</ul>
+<p><strong>輸入範例 1：</strong></p>
+<pre class="hljs"><code><div>請輸入 x：15
+請輸入 y：10
+</div></code></pre>
+<p><strong>輸出範例 1：</strong></p>
+<pre class="hljs"><code><div>差值的絕對值是：5
+</div></code></pre>
+<hr>
+<h2 id="%E7%B7%B4%E7%BF%92%E9%A1%8C-3%E6%AD%A3%E8%B2%A0%E6%95%B8%E5%88%A4%E6%96%B7">練習題 3：正負數判斷</h2>
+<p><strong>題目說明：</strong>
+讀入一個整數，判斷該數字是正數、負數還是零，並輸出對應的訊息。</p>
+<p><strong>要求：</strong></p>
+<ul>
+<li>使用 if-else if-else 陳述式</li>
+<li>分別處理三種情況：正數、負數、零</li>
+</ul>
+<p><strong>輸入範例 1：</strong></p>
+<pre class="hljs"><code><div>請輸入一個數字：25
+</div></code></pre>
+<p><strong>輸出範例 1：</strong></p>
+<pre class="hljs"><code><div>這是正數
+</div></code></pre>
+<hr>
+<h2 id="%E7%B7%B4%E7%BF%92%E9%A1%8C-4%E5%B9%B4%E9%BD%A1%E8%88%87%E7%94%9F%E6%B4%BB%E9%9A%8E%E6%AE%B5">練習題 4：年齡與生活階段</h2>
+<p><strong>題目說明：</strong>
+輸入一個人的年齡，判斷該人的生活階段並輸出：</p>
+<ul>
+<li>未滿 18 歲 → 未成年</li>
+<li>18 歲以上未滿 65 歲 → 成年</li>
+<li>65 歲以上 → 老年</li>
+</ul>
+<p><strong>要求：</strong></p>
+<ul>
+<li>使用 if-else if-else 陳述式</li>
+<li>按照年齡範圍判斷</li>
+</ul>
+<p><strong>輸入範例 1：</strong></p>
+<pre class="hljs"><code><div>請輸入年齡：15
+</div></code></pre>
+<p><strong>輸出範例 1：</strong></p>
+<pre class="hljs"><code><div>生活階段：未成年
+</div></code></pre>
+<hr>
+<h2 id="%E7%B7%B4%E7%BF%92%E9%A1%8C-5%E6%88%90%E7%B8%BE%E7%AD%89%E7%B4%9A%E8%A9%95%E5%AE%9A">練習題 5：成績等級評定</h2>
+<p><strong>題目說明：</strong>
+輸入一個學生的分數（0-100），輸出該成績的等級：</p>
+<ul>
+<li>90 分以上：A</li>
+<li>80~89 分：B</li>
+<li>70~79 分：C</li>
+<li>60~69 分：D</li>
+<li>60 分以下：F</li>
+</ul>
+<p><strong>要求：</strong></p>
+<ul>
+<li>使用 if-else if-else 陳述式</li>
+<li>注意條件的順序</li>
+<li>考慮分數範圍的有效性（0-100）</li>
+</ul>
+<p><strong>輸入範例 1：</strong></p>
+<pre class="hljs"><code><div>請輸入分數：95
+</div></code></pre>
+<p><strong>輸出範例 1：</strong></p>
+<pre class="hljs"><code><div>成績等級：A
+</div></code></pre>
+<hr>
+<h2 id="%E7%B7%B4%E7%BF%92%E9%A1%8C-6%E8%B3%BC%E7%89%A9%E6%8A%98%E6%89%A3%E8%A8%88%E7%AE%97">練習題 6：購物折扣計算</h2>
+<p><strong>題目說明：</strong>
+某商店在大特價，根據購買的商品總金額決定折扣：</p>
+<ul>
+<li>未滿 1000 元 → 無折扣（原價）</li>
+<li>1000~4999 元 → 9 折</li>
+<li>5000~9999 元 → 8 折</li>
+<li>10000 元以上 → 7 折</li>
+</ul>
+<p>計算折扣後的金額，四捨五入到整數，並輸出。</p>
+<p><strong>要求：</strong></p>
+<ul>
+<li>使用 if-else if-else 判斷價格區間</li>
+<li>計算折扣後價格</li>
+<li>使用 Math.Round() 四捨五入</li>
+</ul>
+<p><strong>輸入範例 1：</strong></p>
+<pre class="hljs"><code><div>請輸入購物金額：800
+</div></code></pre>
+<p><strong>輸出範例 1：</strong></p>
+<pre class="hljs"><code><div>原價：800 元
+折扣：無折扣
+應付金額：800 元
+</div></code></pre>
+<hr>
+<h2 id="%E7%B7%B4%E7%BF%92%E9%A1%8C-7%E7%B0%A1%E6%98%93%E9%AB%94%E9%87%8D%E6%8C%87%E6%95%B8-bmi-%E8%A8%88%E7%AE%97%E5%99%A8">練習題 7：簡易體重指數 (BMI) 計算器</h2>
+<p><strong>題目說明：</strong>
+製作一個 BMI 計算器，步驟如下：</p>
+<ol>
+<li>顯示歡迎訊息：「歡迎使用簡易體重指數(BMI)計算器!」</li>
+<li>詢問使用者的體重（公斤）</li>
+<li>詢問使用者的身高（公分）</li>
+<li>計算 BMI：
+<ul>
+<li>將身高從公分轉換為公尺（除以 100）</li>
+<li>使用公式：BMI = 體重(公斤) / (身高(公尺) × 身高(公尺))</li>
+<li>將結果四捨五入到小數點後一位</li>
+</ul>
+</li>
+<li>顯示 BMI 計算結果</li>
+<li>根據 BMI 值提供健康建議：
+<ul>
+<li>BMI &lt; 18.5：「您的體重偏輕，建議適當增加營養攝入。」</li>
+<li>18.5 ≤ BMI &lt; 24：「您的體重正常，請保持健康的生活方式。」</li>
+<li>24 ≤ BMI &lt; 27：「您的體重稍重，建議適當控制飲食並增加運動。」</li>
+<li>27 ≤ BMI &lt; 30：「您屬於輕度肥胖，建議諮詢醫生並制定減重計劃。」</li>
+<li>BMI ≥ 30：「您屬於中度肥胖，強烈建議尋求醫療協助。」</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="%E7%B7%B4%E7%BF%92%E9%A1%8C-7%E7%B0%A1%E6%98%93-bmi-%E8%A8%88%E7%AE%97%E5%99%A8%E7%BA%8C">練習題 7：簡易 BMI 計算器（續）</h2>
+<p><strong>要求：</strong></p>
+<ul>
+<li>使用 double 型別處理身高、體重和 BMI</li>
+<li>使用 if-else if-else 判斷 BMI 範圍</li>
+<li>使用 Math.Round() 進行四捨五入</li>
+</ul>
+<p><strong>輸入範例 1：</strong></p>
+<pre class="hljs"><code><div>歡迎使用簡易體重指數(BMI)計算器!
+請輸入您的體重（公斤）：70
+請輸入您的身高（公分）：175
+</div></code></pre>
+<p><strong>輸出範例 1：</strong></p>
+<pre class="hljs"><code><div>您的 BMI 值為：22.9
+您的體重正常，請保持健康的生活方式。
+</div></code></pre>
+<p><strong>提示：</strong></p>
+<ul>
+<li>身高要先轉換成公尺：heightInMeters = height / 100</li>
+<li>BMI 公式：bmi = weight / (heightInMeters * heightInMeters)</li>
+<li>四捨五入到小數點後一位：Math.Round(bmi, 1)</li>
+</ul>
+<hr>
+<h2 id="switch-case-%E5%9F%BA%E6%9C%AC%E8%AA%9E%E6%B3%95">Switch-Case 基本語法</h2>
+<p><strong>定義：</strong></p>
+<ul>
+<li>Switch-Case 是另一種選擇結構的陳述式</li>
+<li>適合用於判斷一個變數是否等於多個特定值之一</li>
+<li>相較於多個 if-else if，程式碼更簡潔易讀</li>
+</ul>
+<p><strong>語法：</strong></p>
+<pre class="hljs"><code><div>switch (運算式)
+{
+    case 值1:
+        // 當運算式等於值1時執行
+        break;
+    case 值2:
+        // 當運算式等於值2時執行
+        break;
+    case 值3:
+        // 當運算式等於值3時執行
+        break;
+    default:
+        // 當所有case都不符合時執行
+        break;
+}
+</div></code></pre>
+<hr>
+<h2 id="switch-case-%E8%AA%9E%E6%B3%95%E8%AA%AA%E6%98%8E">Switch-Case 語法說明</h2>
+<p><strong>重要元素：</strong></p>
+<ol>
+<li>
+<p><strong>switch 關鍵字</strong></p>
+<ul>
+<li>後面接小括號，裡面放要判斷的運算式或變數</li>
+</ul>
+</li>
+<li>
+<p><strong>case 關鍵字</strong></p>
+<ul>
+<li>代表一個可能的值</li>
+<li>後面接冒號 <code>:</code></li>
+<li>可以有多個 case</li>
+</ul>
+</li>
+<li>
+<p><strong>break 關鍵字</strong></p>
+<ul>
+<li>跳出 switch 區塊</li>
+<li>每個 case 結束時都要有 break</li>
+<li>如果沒有 break，會繼續執行下一個 case（稱為「fall-through」）</li>
+</ul>
+</li>
+<li>
+<p><strong>default 關鍵字</strong></p>
+<ul>
+<li>類似於 if-else 中的 else</li>
+<li>當所有 case 都不符合時執行</li>
+<li>default 是可選的，但建議加上</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="switch-case-%E5%9F%BA%E6%9C%AC%E7%AF%84%E4%BE%8B">Switch-Case 基本範例</h2>
+<p><strong>範例程式工作目的：</strong>
+根據星期幾的數字，輸出對應的中文名稱。</p>
+<p><strong>需要的物件與步驟：</strong></p>
+<ol>
+<li>宣告整數變數存放星期幾（1-7）</li>
+<li>使用 switch-case 判斷數字</li>
+<li>輸出對應的星期名稱</li>
+</ol>
+<pre class="hljs"><code><div><span class="hljs-keyword">int</span> dayNumber = <span class="hljs-number">3</span>;
+
+Console.WriteLine(<span class="hljs-string">"數字："</span> + dayNumber);
+
+<span class="hljs-keyword">switch</span> (dayNumber)
+{
+    <span class="hljs-keyword">case</span> <span class="hljs-number">1</span>:
+        Console.WriteLine(<span class="hljs-string">"星期一"</span>);
+        <span class="hljs-keyword">break</span>;
+    <span class="hljs-keyword">case</span> <span class="hljs-number">2</span>:
+        Console.WriteLine(<span class="hljs-string">"星期二"</span>);
+        <span class="hljs-keyword">break</span>;
+    <span class="hljs-keyword">case</span> <span class="hljs-number">3</span>:
+        Console.WriteLine(<span class="hljs-string">"星期三"</span>);
+        <span class="hljs-keyword">break</span>;
+    <span class="hljs-keyword">case</span> <span class="hljs-number">4</span>:
+        Console.WriteLine(<span class="hljs-string">"星期四"</span>);
+        <span class="hljs-keyword">break</span>;
+    <span class="hljs-keyword">case</span> <span class="hljs-number">5</span>:
+        Console.WriteLine(<span class="hljs-string">"星期五"</span>);
+        <span class="hljs-keyword">break</span>;
+    <span class="hljs-keyword">case</span> <span class="hljs-number">6</span>:
+        Console.WriteLine(<span class="hljs-string">"星期六"</span>);
+        <span class="hljs-keyword">break</span>;
+    <span class="hljs-keyword">case</span> <span class="hljs-number">7</span>:
+        Console.WriteLine(<span class="hljs-string">"星期日"</span>);
+        <span class="hljs-keyword">break</span>;
+    <span class="hljs-keyword">default</span>:
+        Console.WriteLine(<span class="hljs-string">"無效的數字"</span>);
+        <span class="hljs-keyword">break</span>;
+}
+</div></code></pre>
+<hr>
+<h2 id="switch-case-%E7%AF%84%E4%BE%8B%E8%AA%AA%E6%98%8E">Switch-Case 範例說明</h2>
+<p><strong>執行結果：</strong></p>
+<pre class="hljs"><code><div>數字：3
+星期三
+</div></code></pre>
+<p><strong>程式說明：</strong></p>
+<ul>
+<li><code>dayNumber</code> 的值是 3</li>
+<li>switch 會將 3 與每個 case 的值進行比較</li>
+<li>找到 <code>case 3:</code> 符合，執行該 case 的程式碼</li>
+<li>輸出「星期三」</li>
+<li>遇到 <code>break</code> 就跳出 switch 區塊</li>
+<li>其他的 case 和 default 都不會執行</li>
+</ul>
+<p><strong>如果數字是 10：</strong></p>
+<ul>
+<li>所有的 case 都不符合</li>
+<li>會執行 default 區塊</li>
+<li>輸出「無效的數字」</li>
+</ul>
+<hr>
+<h2 id="switch-case-%E6%90%AD%E9%85%8D-default">Switch-Case 搭配 default</h2>
+<p><strong>範例程式工作目的：</strong>
+根據月份數字判斷季節。</p>
+<p><strong>需要的物件與步驟：</strong></p>
+<ol>
+<li>宣告變數存放月份（1-12）</li>
+<li>使用 switch-case 判斷季節</li>
+<li>使用 default 處理無效的月份</li>
+</ol>
+<pre class="hljs"><code><div><span class="hljs-keyword">int</span> month = <span class="hljs-number">8</span>;
+
+Console.WriteLine(<span class="hljs-string">"月份："</span> + month);
+Console.Write(<span class="hljs-string">"季節："</span>);
+
+<span class="hljs-keyword">switch</span> (month)
+{
+    <span class="hljs-keyword">case</span> <span class="hljs-number">12</span>:
+    <span class="hljs-keyword">case</span> <span class="hljs-number">1</span>:
+    <span class="hljs-keyword">case</span> <span class="hljs-number">2</span>:
+        Console.WriteLine(<span class="hljs-string">"冬季"</span>);
+        <span class="hljs-keyword">break</span>;
+    <span class="hljs-keyword">case</span> <span class="hljs-number">3</span>:
+    <span class="hljs-keyword">case</span> <span class="hljs-number">4</span>:
+    <span class="hljs-keyword">case</span> <span class="hljs-number">5</span>:
+        Console.WriteLine(<span class="hljs-string">"春季"</span>);
+        <span class="hljs-keyword">break</span>;
+    <span class="hljs-keyword">case</span> <span class="hljs-number">6</span>:
+    <span class="hljs-keyword">case</span> <span class="hljs-number">7</span>:
+    <span class="hljs-keyword">case</span> <span class="hljs-number">8</span>:
+        Console.WriteLine(<span class="hljs-string">"夏季"</span>);
+        <span class="hljs-keyword">break</span>;
+    <span class="hljs-keyword">case</span> <span class="hljs-number">9</span>:
+    <span class="hljs-keyword">case</span> <span class="hljs-number">10</span>:
+    <span class="hljs-keyword">case</span> <span class="hljs-number">11</span>:
+        Console.WriteLine(<span class="hljs-string">"秋季"</span>);
+        <span class="hljs-keyword">break</span>;
+    <span class="hljs-keyword">default</span>:
+        Console.WriteLine(<span class="hljs-string">"無效的月份"</span>);
+        <span class="hljs-keyword">break</span>;
+}
+</div></code></pre>
+<hr>
+<h2 id="switch-case-%E5%A4%9A%E5%80%8B-case-%E7%AF%84%E4%BE%8B%E8%AA%AA%E6%98%8E">Switch-Case 多個 case 範例說明</h2>
+<p><strong>執行結果：</strong></p>
+<pre class="hljs"><code><div>月份：8
+季節：夏季
+</div></code></pre>
+<p><strong>程式說明：</strong></p>
+<ul>
+<li>月份是 8</li>
+<li>多個 case 可以共用同一段程式碼</li>
+<li><code>case 6:</code> <code>case 7:</code> <code>case 8:</code> 這三個都會執行同樣的程式碼</li>
+<li>因為 6、7、8 都沒有 break，會一直往下執行</li>
+<li>直到遇到 <code>Console.WriteLine(&quot;夏季&quot;);</code> 和 <code>break;</code></li>
+<li>這種技巧稱為「case 穿透」(fall-through)</li>
+</ul>
+<p><strong>重要觀念：</strong></p>
+<ul>
+<li>多個 case 共用程式碼時，只有最後一個 case 後面才需要寫程式碼</li>
+<li>前面的 case 可以是空的，直接寫下一個 case</li>
+<li>這樣可以讓多個不同的值執行相同的動作</li>
+</ul>
+<hr>
+<h2 id="switch-case-%E8%88%87-if-else-%E7%9A%84%E6%AF%94%E8%BC%83">Switch-Case 與 if-else 的比較</h2>
+<h3 id="%E4%BD%BF%E7%94%A8-if-else-if-%E7%9A%84%E5%AF%AB%E6%B3%95">使用 if-else if 的寫法</h3>
+<pre class="hljs"><code><div><span class="hljs-keyword">int</span> grade = <span class="hljs-number">2</span>;
+
+<span class="hljs-keyword">if</span> (grade == <span class="hljs-number">1</span>)
+{
+    Console.WriteLine(<span class="hljs-string">"一年級"</span>);
+}
+<span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (grade == <span class="hljs-number">2</span>)
+{
+    Console.WriteLine(<span class="hljs-string">"二年級"</span>);
+}
+<span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (grade == <span class="hljs-number">3</span>)
+{
+    Console.WriteLine(<span class="hljs-string">"三年級"</span>);
+}
+<span class="hljs-keyword">else</span>
+{
+    Console.WriteLine(<span class="hljs-string">"其他年級"</span>);
+}
+</div></code></pre>
+<h3 id="%E4%BD%BF%E7%94%A8-switch-case-%E7%9A%84%E5%AF%AB%E6%B3%95">使用 switch-case 的寫法</h3>
+<pre class="hljs"><code><div><span class="hljs-keyword">int</span> grade = <span class="hljs-number">2</span>;
+
+<span class="hljs-keyword">switch</span> (grade)
+{
+    <span class="hljs-keyword">case</span> <span class="hljs-number">1</span>:
+        Console.WriteLine(<span class="hljs-string">"一年級"</span>);
+        <span class="hljs-keyword">break</span>;
+    <span class="hljs-keyword">case</span> <span class="hljs-number">2</span>:
+        Console.WriteLine(<span class="hljs-string">"二年級"</span>);
+        <span class="hljs-keyword">break</span>;
+    <span class="hljs-keyword">case</span> <span class="hljs-number">3</span>:
+        Console.WriteLine(<span class="hljs-string">"三年級"</span>);
+        <span class="hljs-keyword">break</span>;
+    <span class="hljs-keyword">default</span>:
+        Console.WriteLine(<span class="hljs-string">"其他年級"</span>);
+        <span class="hljs-keyword">break</span>;
+}
+</div></code></pre>
+<hr>
+<h2 id="switch-case-%E8%88%87-if-else-%E7%9A%84%E6%AF%94%E8%BC%83%E8%AA%AA%E6%98%8E">Switch-Case 與 if-else 的比較說明</h2>
+<p><strong>執行結果：</strong></p>
+<pre class="hljs"><code><div>二年級
+</div></code></pre>
+<p><strong>兩種方式的比較：</strong></p>
+<table>
+<thead>
+<tr>
+<th>特性</th>
+<th>if-else if</th>
+<th>switch-case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>適用情況</td>
+<td>複雜的條件判斷</td>
+<td>判斷等於特定值</td>
+</tr>
+<tr>
+<td>可讀性</td>
+<td>條件多時較難閱讀</td>
+<td>清晰簡潔</td>
+</tr>
+<tr>
+<td>效能</td>
+<td>需依序檢查每個條件</td>
+<td>直接跳到對應的 case</td>
+</tr>
+<tr>
+<td>彈性</td>
+<td>可以使用 &gt;, &lt;, &gt;= 等</td>
+<td>只能判斷相等</td>
+</tr>
+<tr>
+<td>適合的運算子</td>
+<td>==, !=, &gt;, &lt;, &gt;=, &lt;=, &amp;&amp;,</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>選擇建議：</strong></p>
+<ul>
+<li>判斷一個變數是否等於多個特定值 → 使用 switch-case</li>
+<li>需要範圍判斷（如 score &gt;= 90）→ 使用 if-else</li>
+<li>需要複雜的邏輯條件（如 age &gt;= 18 &amp;&amp; hasLicense）→ 使用 if-else</li>
+</ul>
+<hr>
+<h2 id="switch-case-%E4%BD%BF%E7%94%A8%E5%AD%97%E4%B8%B2">Switch-Case 使用字串</h2>
+<p><strong>範例程式工作目的：</strong>
+根據水果名稱判斷價格。</p>
+<p><strong>需要的物件與步驟：</strong></p>
+<ol>
+<li>宣告字串變數存放水果名稱</li>
+<li>使用 switch-case 判斷不同的水果</li>
+<li>輸出對應的價格</li>
+</ol>
+<pre class="hljs"><code><div><span class="hljs-keyword">string</span> fruit = <span class="hljs-string">"apple"</span>;
+
+Console.WriteLine(<span class="hljs-string">"水果："</span> + fruit);
+Console.Write(<span class="hljs-string">"價格："</span>);
+
+<span class="hljs-keyword">switch</span> (fruit)
+{
+    <span class="hljs-keyword">case</span> <span class="hljs-string">"apple"</span>:
+        Console.WriteLine(<span class="hljs-string">"30 元"</span>);
+        <span class="hljs-keyword">break</span>;
+    <span class="hljs-keyword">case</span> <span class="hljs-string">"banana"</span>:
+        Console.WriteLine(<span class="hljs-string">"20 元"</span>);
+        <span class="hljs-keyword">break</span>;
+    <span class="hljs-keyword">case</span> <span class="hljs-string">"orange"</span>:
+        Console.WriteLine(<span class="hljs-string">"25 元"</span>);
+        <span class="hljs-keyword">break</span>;
+    <span class="hljs-keyword">case</span> <span class="hljs-string">"grape"</span>:
+        Console.WriteLine(<span class="hljs-string">"80 元"</span>);
+        <span class="hljs-keyword">break</span>;
+    <span class="hljs-keyword">default</span>:
+        Console.WriteLine(<span class="hljs-string">"查無此水果"</span>);
+        <span class="hljs-keyword">break</span>;
+}
+</div></code></pre>
+<hr>
+<h2 id="switch-case-%E5%AD%97%E4%B8%B2%E7%AF%84%E4%BE%8B%E8%AA%AA%E6%98%8E">Switch-Case 字串範例說明</h2>
+<p><strong>執行結果：</strong></p>
+<pre class="hljs"><code><div>水果：apple
+價格：30 元
+</div></code></pre>
+<p><strong>程式說明：</strong></p>
+<ul>
+<li>switch-case 不只可以用於數字，也可以用於字串</li>
+<li>字串比較時<strong>區分大小寫</strong></li>
+<li><code>&quot;apple&quot;</code> 和 <code>&quot;Apple&quot;</code> 是不同的</li>
+<li>如果 fruit 是 &quot;Apple&quot;（大寫 A），會執行 default 區塊</li>
+<li>字串的 case 值要用雙引號 <code>&quot;&quot;</code> 包住</li>
+</ul>
+<p><strong>注意事項：</strong></p>
+<ul>
+<li>字串比較時，大小寫必須完全相同</li>
+<li>如果需要不區分大小寫，要先將字串轉換為小寫或大寫</li>
+<li>例如：<code>switch (fruit.ToLower())</code> 可以將字串轉為小寫後再比較</li>
+</ul>
+<hr>
+<h2 id="switch-case-%E7%9A%84%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A0%85">Switch-Case 的注意事項</h2>
+<h3 id="1-%E4%B8%8D%E8%A6%81%E5%BF%98%E8%A8%98-break">1. 不要忘記 break</h3>
+<pre class="hljs"><code><div><span class="hljs-keyword">int</span> number = <span class="hljs-number">1</span>;
+
+<span class="hljs-keyword">switch</span> (number)
+{
+    <span class="hljs-keyword">case</span> <span class="hljs-number">1</span>:
+        Console.WriteLine(<span class="hljs-string">"一"</span>);
+        <span class="hljs-comment">// 忘記 break 會出現編譯錯誤</span>
+    <span class="hljs-keyword">case</span> <span class="hljs-number">2</span>:
+        Console.WriteLine(<span class="hljs-string">"二"</span>);
+        <span class="hljs-keyword">break</span>;
+}
+</div></code></pre>
+<p><strong>說明：</strong></p>
+<ul>
+<li>C# 要求每個 case 結束時必須有 break（或其他跳轉語句）</li>
+<li>如果忘記 break，會出現編譯錯誤</li>
+<li>例外：case 內沒有任何程式碼時可以不用 break（用於多個 case 共用程式碼）</li>
+</ul>
+<hr>
+<h2 id="switch-case-%E7%9A%84%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A0%85%E7%BA%8C">Switch-Case 的注意事項（續）</h2>
+<h3 id="2-case-%E7%9A%84%E5%80%BC%E5%BF%85%E9%A0%88%E6%98%AF%E5%B8%B8%E6%95%B8">2. case 的值必須是常數</h3>
+<pre class="hljs"><code><div><span class="hljs-keyword">int</span> x = <span class="hljs-number">10</span>;
+<span class="hljs-keyword">int</span> y = <span class="hljs-number">5</span>;
+
+<span class="hljs-comment">// 錯誤寫法</span>
+<span class="hljs-keyword">switch</span> (y)
+{
+    <span class="hljs-keyword">case</span> x:  <span class="hljs-comment">// 錯誤：x 是變數，不是常數</span>
+        Console.WriteLine(<span class="hljs-string">"等於 x"</span>);
+        <span class="hljs-keyword">break</span>;
+}
+
+<span class="hljs-comment">// 正確寫法</span>
+<span class="hljs-keyword">switch</span> (y)
+{
+    <span class="hljs-keyword">case</span> <span class="hljs-number">10</span>:  <span class="hljs-comment">// 正確：10 是常數</span>
+        Console.WriteLine(<span class="hljs-string">"等於 10"</span>);
+        <span class="hljs-keyword">break</span>;
+}
+</div></code></pre>
+<p><strong>說明：</strong></p>
+<ul>
+<li>case 後面的值必須是編譯時期就能確定的常數</li>
+<li>不能使用變數作為 case 的值</li>
+<li>可以使用數字、字串、字元等常數值</li>
+</ul>
+<hr>
+<h2 id="switch-case-%E7%9A%84%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A0%85%E7%BA%8C">Switch-Case 的注意事項（續）</h2>
+<h3 id="3-%E6%AF%8F%E5%80%8B-case-%E7%9A%84%E5%80%BC%E5%BF%85%E9%A0%88%E5%94%AF%E4%B8%80">3. 每個 case 的值必須唯一</h3>
+<pre class="hljs"><code><div><span class="hljs-keyword">int</span> number = <span class="hljs-number">5</span>;
+
+<span class="hljs-comment">// 錯誤寫法</span>
+<span class="hljs-keyword">switch</span> (number)
+{
+    <span class="hljs-keyword">case</span> <span class="hljs-number">5</span>:
+        Console.WriteLine(<span class="hljs-string">"第一個 5"</span>);
+        <span class="hljs-keyword">break</span>;
+    <span class="hljs-keyword">case</span> <span class="hljs-number">5</span>:  <span class="hljs-comment">// 錯誤：重複的 case 值</span>
+        Console.WriteLine(<span class="hljs-string">"第二個 5"</span>);
+        <span class="hljs-keyword">break</span>;
+}
+
+<span class="hljs-comment">// 正確寫法</span>
+<span class="hljs-keyword">switch</span> (number)
+{
+    <span class="hljs-keyword">case</span> <span class="hljs-number">5</span>:
+        Console.WriteLine(<span class="hljs-string">"數字是 5"</span>);
+        <span class="hljs-keyword">break</span>;
+    <span class="hljs-keyword">case</span> <span class="hljs-number">10</span>:
+        Console.WriteLine(<span class="hljs-string">"數字是 10"</span>);
+        <span class="hljs-keyword">break</span>;
+}
+</div></code></pre>
+<p><strong>說明：</strong></p>
+<ul>
+<li>在同一個 switch 中，不能有兩個相同的 case 值</li>
+<li>每個 case 必須是唯一的</li>
+</ul>
+<hr>
+<h2 id="for-%E8%BF%B4%E5%9C%88%E5%9F%BA%E6%9C%AC%E8%AA%9E%E6%B3%95">for 迴圈基本語法</h2>
+<p><strong>定義：</strong></p>
+<ul>
+<li>for 迴圈是一種重複執行程式碼的結構</li>
+<li>適合用於已知執行次數的情況</li>
+<li>可以自動控制計數器的初始化、條件判斷和遞增</li>
+</ul>
+<p><strong>語法：</strong></p>
+<pre class="hljs"><code><div>for (初始化; 條件; 遞增)
+{
+    // 重複執行的程式碼
+}
+</div></code></pre>
+<p><strong>三個部分說明：</strong></p>
+<ol>
+<li><strong>初始化 (Initialization)</strong>：設定計數器的初始值，只執行一次</li>
+<li><strong>條件 (Condition)</strong>：每次迴圈前檢查，為 true 時繼續執行，為 false 時結束</li>
+<li><strong>遞增 (Increment)</strong>：每次迴圈結束後執行，通常用來改變計數器的值</li>
+</ol>
+<hr>
+<h2 id="for-%E8%BF%B4%E5%9C%88%E5%9F%B7%E8%A1%8C%E6%B5%81%E7%A8%8B">for 迴圈執行流程</h2>
+<p><strong>執行順序：</strong></p>
+<ol>
+<li>執行初始化（只執行一次）</li>
+<li>檢查條件
+<ul>
+<li>如果條件為 true，執行迴圈內的程式碼</li>
+<li>如果條件為 false，結束迴圈</li>
+</ul>
+</li>
+<li>執行迴圈內的程式碼</li>
+<li>執行遞增</li>
+<li>回到步驟 2</li>
+</ol>
+<p><strong>流程圖概念：</strong></p>
+<pre class="hljs"><code><div>開始 → 初始化 → 檢查條件 → true → 執行程式碼 → 遞增 → 回到檢查條件
+                    ↓
+                  false → 結束迴圈
+</div></code></pre>
+<p><strong>重要觀念：</strong></p>
+<ul>
+<li>初始化只在迴圈開始時執行一次</li>
+<li>條件判斷在每次迴圈前執行</li>
+<li>遞增在每次迴圈內的程式碼執行後才執行</li>
+</ul>
+<hr>
+<h2 id="for-%E8%BF%B4%E5%9C%88%E5%9F%BA%E6%9C%AC%E7%AF%84%E4%BE%8B">for 迴圈基本範例</h2>
+<p><strong>範例程式工作目的：</strong>
+使用 for 迴圈輸出 1 到 5 的數字。</p>
+<p><strong>需要的物件與步驟：</strong></p>
+<ol>
+<li>使用 for 迴圈，設定計數器從 1 開始</li>
+<li>條件是計數器小於等於 5</li>
+<li>每次迴圈後計數器加 1</li>
+<li>在迴圈內輸出計數器的值</li>
+</ol>
+<pre class="hljs"><code><div><span class="hljs-keyword">for</span> (<span class="hljs-keyword">int</span> i = <span class="hljs-number">1</span>; i &lt;= <span class="hljs-number">5</span>; i++)
+{
+    Console.WriteLine(i);
+}
+
+Console.WriteLine(<span class="hljs-string">"迴圈結束"</span>);
+</div></code></pre>
+<p><strong>執行結果：</strong></p>
+<pre class="hljs"><code><div>1
+2
+3
+4
+5
+迴圈結束
+</div></code></pre>
+<hr>
+<h2 id="for-%E8%BF%B4%E5%9C%88%E7%AF%84%E4%BE%8B%E8%AA%AA%E6%98%8E">for 迴圈範例說明</h2>
+<p><strong>程式說明：</strong></p>
+<ul>
+<li><code>int i = 1</code>：宣告計數器變數 i，初始值為 1（只執行一次）</li>
+<li><code>i &lt;= 5</code>：條件判斷，i 小於等於 5 時繼續執行迴圈</li>
+<li><code>i++</code>：每次迴圈結束後，i 的值加 1</li>
+<li><code>Console.WriteLine(i)</code>：輸出 i 的值</li>
+</ul>
+<p><strong>詳細執行過程：</strong></p>
+<ul>
+<li>第 1 次：i = 1，檢查 1 &lt;= 5（true），輸出 1，執行 i++，i 變成 2</li>
+<li>第 2 次：i = 2，檢查 2 &lt;= 5（true），輸出 2，執行 i++，i 變成 3</li>
+<li>第 3 次：i = 3，檢查 3 &lt;= 5（true），輸出 3，執行 i++，i 變成 4</li>
+<li>第 4 次：i = 4，檢查 4 &lt;= 5（true），輸出 4，執行 i++，i 變成 5</li>
+<li>第 5 次：i = 5，檢查 5 &lt;= 5（true），輸出 5，執行 i++，i 變成 6</li>
+<li>第 6 次：i = 6，檢查 6 &lt;= 5（false），結束迴圈</li>
+</ul>
+<p><strong>重要提醒：</strong></p>
+<ul>
+<li>變數 i 是計數器，通常使用 i、j、k 等單字母命名</li>
+<li><code>i++</code> 相當於 <code>i = i + 1</code></li>
+<li>迴圈執行了 5 次</li>
+</ul>
+<hr>
+<h2 id="for-%E8%BF%B4%E5%9C%88%E7%9A%84%E8%A8%88%E6%95%B8%E5%99%A8%E8%AE%8A%E5%8C%96">for 迴圈的計數器變化</h2>
+<p><strong>範例程式工作目的：</strong>
+展示不同的計數器遞增方式。</p>
+<p><strong>需要的物件與步驟：</strong></p>
+<ol>
+<li>示範每次加 1 的迴圈</li>
+<li>示範每次加 2 的迴圈</li>
+<li>示範遞減的迴圈</li>
+</ol>
+<pre class="hljs"><code><div>Console.WriteLine(<span class="hljs-string">"每次加 1："</span>);
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">int</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">5</span>; i++)
+{
+    Console.Write(i + <span class="hljs-string">" "</span>);
+}
+
+Console.WriteLine(<span class="hljs-string">"\n\n每次加 2："</span>);
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">int</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">10</span>; i += <span class="hljs-number">2</span>)
+{
+    Console.Write(i + <span class="hljs-string">" "</span>);
+}
+
+Console.WriteLine(<span class="hljs-string">"\n\n遞減（從 5 到 1）："</span>);
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">int</span> i = <span class="hljs-number">5</span>; i &gt;= <span class="hljs-number">1</span>; i--)
+{
+    Console.Write(i + <span class="hljs-string">" "</span>);
+}
+</div></code></pre>
+<hr>
+<h2 id="%E8%A8%88%E6%95%B8%E5%99%A8%E8%AE%8A%E5%8C%96%E7%AF%84%E4%BE%8B%E8%AA%AA%E6%98%8E">計數器變化範例說明</h2>
+<p><strong>執行結果：</strong></p>
+<pre class="hljs"><code><div>每次加 1：
+0 1 2 3 4 
+
+每次加 2：
+0 2 4 6 8 
+
+遞減（從 5 到 1）：
+5 4 3 2 1 
+</div></code></pre>
+<p><strong>程式說明：</strong></p>
+<p><strong>第一個迴圈：</strong></p>
+<ul>
+<li><code>i = 0; i &lt; 5; i++</code>：從 0 開始，小於 5 時繼續，每次加 1</li>
+<li>輸出：0, 1, 2, 3, 4</li>
+</ul>
+<p><strong>第二個迴圈：</strong></p>
+<ul>
+<li><code>i = 0; i &lt; 10; i += 2</code>：從 0 開始，小於 10 時繼續，每次加 2</li>
+<li><code>i += 2</code> 相當於 <code>i = i + 2</code></li>
+<li>輸出：0, 2, 4, 6, 8</li>
+</ul>
+<p><strong>第三個迴圈：</strong></p>
+<ul>
+<li><code>i = 5; i &gt;= 1; i--</code>：從 5 開始，大於等於 1 時繼續，每次減 1</li>
+<li><code>i--</code> 相當於 <code>i = i - 1</code></li>
+<li>輸出：5, 4, 3, 2, 1</li>
+</ul>
+<hr>
+<h2 id="%E5%B7%A2%E7%8B%80-for-%E8%BF%B4%E5%9C%88-nested-loop">巢狀 for 迴圈 (Nested Loop)</h2>
+<p><strong>定義：</strong></p>
+<ul>
+<li>巢狀迴圈是指在一個迴圈內包含另一個迴圈</li>
+<li>外層迴圈每執行一次，內層迴圈會完整執行一輪</li>
+<li>常用於處理二維資料或矩陣運算</li>
+</ul>
+<p><strong>語法：</strong></p>
+<pre class="hljs"><code><div>for (外層初始化; 外層條件; 外層遞增)
+{
+    for (內層初始化; 內層條件; 內層遞增)
+    {
+        // 內層迴圈的程式碼
+    }
+}
+</div></code></pre>
+<p><strong>執行概念：</strong></p>
+<ul>
+<li>外層迴圈執行第 1 次時，內層迴圈會完整執行所有次數</li>
+<li>外層迴圈執行第 2 次時，內層迴圈又會完整執行所有次數</li>
+<li>總執行次數 = 外層次數 × 內層次數</li>
+</ul>
+<hr>
+<h2 id="%E5%B7%A2%E7%8B%80%E8%BF%B4%E5%9C%88%E5%9F%BA%E6%9C%AC%E7%AF%84%E4%BE%8B">巢狀迴圈基本範例</h2>
+<p><strong>範例程式工作目的：</strong>
+使用巢狀迴圈輸出一個簡單的圖案。</p>
+<p><strong>需要的物件與步驟：</strong></p>
+<ol>
+<li>外層迴圈控制列數（row）</li>
+<li>內層迴圈控制每列的星號數量</li>
+<li>每列結束後換行</li>
+</ol>
+<pre class="hljs"><code><div><span class="hljs-keyword">for</span> (<span class="hljs-keyword">int</span> row = <span class="hljs-number">1</span>; row &lt;= <span class="hljs-number">3</span>; row++)
+{
+    Console.Write(<span class="hljs-string">"第 "</span> + row + <span class="hljs-string">" 列："</span>);
+    
+    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">int</span> col = <span class="hljs-number">1</span>; col &lt;= <span class="hljs-number">4</span>; col++)
+    {
+        Console.Write(<span class="hljs-string">"* "</span>);
+    }
+    
+    Console.WriteLine();
+}
+</div></code></pre>
+<p><strong>執行結果：</strong></p>
+<pre class="hljs"><code><div>第 1 列：* * * * 
+第 2 列：* * * * 
+第 3 列：* * * * 
+</div></code></pre>
+<hr>
+<h2 id="%E5%B7%A2%E7%8B%80%E8%BF%B4%E5%9C%88%E7%AF%84%E4%BE%8B%E8%AA%AA%E6%98%8E">巢狀迴圈範例說明</h2>
+<p><strong>程式說明：</strong></p>
+<ul>
+<li>外層迴圈：<code>row</code> 從 1 到 3，控制輸出 3 列</li>
+<li>內層迴圈：<code>col</code> 從 1 到 4，每列輸出 4 個星號</li>
+</ul>
+<p><strong>詳細執行過程：</strong></p>
+<p><strong>外層 row = 1：</strong></p>
+<ul>
+<li>輸出「第 1 列：」</li>
+<li>內層跑 4 次：輸出 * * * *</li>
+<li>換行</li>
+</ul>
+<p><strong>外層 row = 2：</strong></p>
+<ul>
+<li>輸出「第 2 列：」</li>
+<li>內層跑 4 次：輸出 * * * *</li>
+<li>換行</li>
+</ul>
+<p><strong>外層 row = 3：</strong></p>
+<ul>
+<li>輸出「第 3 列：」</li>
+<li>內層跑 4 次：輸出 * * * *</li>
+<li>換行</li>
+</ul>
+<p><strong>重要觀念：</strong></p>
+<ul>
+<li>內層迴圈的執行次數 = 外層次數 × 內層次數 = 3 × 4 = 12 次</li>
+<li>外層迴圈每執行一次，內層迴圈就完整跑完一輪</li>
+</ul>
+<hr>
+<h2 id="%E7%B7%B4%E7%BF%92%E9%A1%8C-8%E8%A8%88%E7%AE%97%E4%BA%94%E5%80%8B%E6%95%B4%E6%95%B8%E7%9A%84%E5%92%8C">練習題 8：計算五個整數的和</h2>
+<p><strong>題目說明：</strong>
+使用 for 迴圈讓使用者輸入五個整數，然後計算並輸出這五個整數的總和。</p>
+<p><strong>要求：</strong></p>
+<ul>
+<li>使用 for 迴圈執行 5 次</li>
+<li>每次迴圈讀取一個整數</li>
+<li>使用變數累加總和</li>
+<li>最後輸出總和</li>
+</ul>
+<p><strong>輸入範例：</strong></p>
+<pre class="hljs"><code><div>請輸入第 1 個整數：10
+請輸入第 2 個整數：20
+請輸入第 3 個整數：15
+請輸入第 4 個整數：25
+請輸入第 5 個整數：30
+</div></code></pre>
+<p><strong>輸出範例：</strong></p>
+<pre class="hljs"><code><div>五個整數的總和是：100
+</div></code></pre>
+<hr>
+<h2 id="%E7%B7%B4%E7%BF%92%E9%A1%8C-9%E8%A8%88%E7%AE%97-n-%E5%80%8B%E6%95%B4%E6%95%B8%E7%9A%84%E5%92%8C">練習題 9：計算 N 個整數的和</h2>
+<p><strong>題目說明：</strong>
+先讓使用者輸入一個正整數 N，代表要輸入幾個數字。
+然後讀取 N 個整數，計算並輸出這 N 個整數的總和。</p>
+<p><strong>要求：</strong></p>
+<ul>
+<li>先讀取 N 的值</li>
+<li>使用 for 迴圈執行 N 次</li>
+<li>每次迴圈讀取一個整數</li>
+<li>計算總和並輸出</li>
+</ul>
+<p><strong>輸入範例：</strong></p>
+<pre class="hljs"><code><div>請輸入數字的個數 N：4
+請輸入第 1 個整數：100
+請輸入第 2 個整數：200
+請輸入第 3 個整數：150
+請輸入第 4 個整數：250
+</div></code></pre>
+<p><strong>輸出範例：</strong></p>
+<pre class="hljs"><code><div>這 4 個整數的總和是：700
+</div></code></pre>
+<hr>
+<h2 id="%E7%B7%B4%E7%BF%92%E9%A1%8C-10%E6%89%BE%E5%87%BA%E6%9C%80%E5%A4%A7%E5%80%BC">練習題 10：找出最大值</h2>
+<p><strong>題目說明：</strong>
+先讓使用者輸入一個正整數 N，代表要輸入幾個數字。
+然後讀取 N 個正整數，找出並輸出其中的最大值。</p>
+<p><strong>要求：</strong></p>
+<ul>
+<li>先讀取 N 的值</li>
+<li>使用 for 迴圈讀取 N 個正整數</li>
+<li>找出這些數字中的最大值</li>
+<li>輸出最大值</li>
+</ul>
+<p><strong>提示：</strong></p>
+<ul>
+<li>可以先將第一個數字設為最大值</li>
+<li>然後在迴圈中比較每個數字，如果比目前的最大值還大就更新</li>
+</ul>
+<p><strong>輸入範例：</strong></p>
+<pre class="hljs"><code><div>請輸入數字的個數 N：5
+請輸入第 1 個正整數：45
+請輸入第 2 個正整數：78
+請輸入第 3 個正整數：23
+請輸入第 4 個正整數：90
+請輸入第 5 個正整數：56
+</div></code></pre>
+<p><strong>輸出範例：</strong></p>
+<pre class="hljs"><code><div>最大值是：90
+</div></code></pre>
+<hr>
+<h2 id="%E7%B7%B4%E7%BF%92%E9%A1%8C-11%E6%89%BE%E5%87%BA%E6%9C%80%E5%A4%A7%E5%A5%87%E6%95%B8">練習題 11：找出最大奇數</h2>
+<p><strong>題目說明：</strong>
+讀取多個整數（正數、負數或零都可能），直到使用者輸入 0 為止。
+找出並輸出這些數字中的最大奇數。
+如果沒有奇數，則輸出「沒有奇數」。</p>
+<p><strong>要求：</strong></p>
+<ul>
+<li>使用 for 迴圈持續讀取數字</li>
+<li>當輸入 0 時結束輸入</li>
+<li>判斷每個數字是否為奇數（使用 % 運算子）</li>
+<li>找出最大的奇數值</li>
+<li>如果沒有奇數則輸出對應訊息</li>
+</ul>
+<p><strong>提示：</strong></p>
+<ul>
+<li>奇數的判斷：<code>number % 2 != 0</code> 或 <code>number % 2 == 1</code>（正數）或 <code>number % 2 == -1</code>（負數）</li>
+<li>可以設定一個初始的最大奇數值（例如設為最小的整數值）</li>
+</ul>
+<p><strong>輸入範例：</strong></p>
+<pre class="hljs"><code><div>請輸入整數（輸入 0 結束）：15
+請輸入整數（輸入 0 結束）：22
+請輸入整數（輸入 0 結束）：8
+請輸入整數（輸入 0 結束）：31
+請輸入整數（輸入 0 結束）：45
+請輸入整數（輸入 0 結束）：12
+請輸入整數（輸入 0 結束）：0
+</div></code></pre>
+<p><strong>輸出範例：</strong></p>
+<pre class="hljs"><code><div>最大奇數是：45
+</div></code></pre>
+<hr>
+<h2 id="%E7%B7%B4%E7%BF%92%E9%A1%8C-12%E8%A8%88%E7%AE%97%E9%9A%8E%E5%B1%A4">練習題 12：計算階層</h2>
+<p><strong>題目說明：</strong>
+讀入一個正整數 N，計算 N 的階層（N!）。
+N 階層的定義：N! = 1 × 2 × 3 × ... × N</p>
+<p>例如：</p>
+<ul>
+<li>5! = 1 × 2 × 3 × 4 × 5 = 120</li>
+<li>3! = 1 × 2 × 3 = 6</li>
+<li>1! = 1</li>
+</ul>
+<p><strong>要求：</strong></p>
+<ul>
+<li>使用 for 迴圈計算階層</li>
+<li>初始值設為 1</li>
+<li>依次乘上 1 到 N 的每個數字</li>
+</ul>
+<p><strong>提示：</strong></p>
+<ul>
+<li>宣告變數存放結果，初始值為 1</li>
+<li>使用 for 迴圈從 1 乘到 N</li>
+<li>每次迴圈將計數器的值乘到結果變數</li>
+</ul>
+<p><strong>輸入範例：</strong></p>
+<pre class="hljs"><code><div>請輸入一個正整數 N：5
+</div></code></pre>
+<p><strong>輸出範例：</strong></p>
+<pre class="hljs"><code><div>5 的階層是：120
+</div></code></pre>
+<p><strong>計算過程說明：</strong></p>
+<pre class="hljs"><code><div>1 × 2 = 2
+2 × 3 = 6
+6 × 4 = 24
+24 × 5 = 120
+</div></code></pre>
+<hr>
+<h2 id="%E7%B7%B4%E7%BF%92%E9%A1%8C-13%E4%B9%9D%E4%B9%9D%E4%B9%98%E6%B3%95%E8%A1%A8">練習題 13：九九乘法表</h2>
+<p><strong>題目說明：</strong>
+使用巢狀 for 迴圈輸出完整的九九乘法表（1×1 到 9×9）。</p>
+<p><strong>要求：</strong></p>
+<ul>
+<li>使用巢狀迴圈（外層控制被乘數，內層控制乘數）</li>
+<li>外層迴圈從 1 到 9</li>
+<li>內層迴圈從 1 到 9</li>
+</ul>
+<p><strong>提示：</strong></p>
+<ul>
+<li>外層迴圈：<code>for (int i = 1; i &lt;= 9; i++)</code></li>
+<li>內層迴圈：<code>for (int j = 1; j &lt;= 9; j++)</code></li>
+<li>計算結果：<code>int result = i * j;</code></li>
+<li>內層迴圈結束後記得換行</li>
+</ul>
+<hr>
+<h2 id="while-%E8%BF%B4%E5%9C%88%E5%9F%BA%E6%9C%AC%E8%AA%9E%E6%B3%95">while 迴圈基本語法</h2>
+<p><strong>定義：</strong></p>
+<ul>
+<li>while 迴圈是另一種重複執行程式碼的結構</li>
+<li>適合用於「不確定執行次數」的情況</li>
+<li>只要條件為 true 就會持續執行</li>
+</ul>
+<p><strong>語法：</strong></p>
+<pre class="hljs"><code><div>while (條件)
+{
+    // 當條件為 true 時重複執行的程式碼
+}
+</div></code></pre>
+<p><strong>說明：</strong></p>
+<ul>
+<li><code>while</code> 是關鍵字</li>
+<li>條件必須放在小括號 <code>()</code> 內</li>
+<li>條件的結果必須是布林值（true 或 false）</li>
+<li>當條件為 true 時，執行大括號 <code>{}</code> 內的程式碼</li>
+<li>當條件為 false 時，跳出迴圈</li>
+</ul>
+<hr>
+<h2 id="while-%E8%BF%B4%E5%9C%88%E5%9F%B7%E8%A1%8C%E6%B5%81%E7%A8%8B">while 迴圈執行流程</h2>
+<p><strong>執行順序：</strong></p>
+<ol>
+<li>檢查條件
+<ul>
+<li>如果條件為 true，執行迴圈內的程式碼</li>
+<li>如果條件為 false，結束迴圈</li>
+</ul>
+</li>
+<li>執行迴圈內的程式碼</li>
+<li>回到步驟 1</li>
+</ol>
+<p><strong>流程圖概念：</strong></p>
+<pre class="hljs"><code><div>開始 → 檢查條件 → true → 執行程式碼 → 回到檢查條件
+                ↓
+              false → 結束迴圈
+</div></code></pre>
+<p><strong>重要觀念：</strong></p>
+<ul>
+<li>條件判斷在每次迴圈開始前執行</li>
+<li>如果第一次檢查條件就是 false，迴圈內的程式碼一次都不會執行</li>
+<li>必須在迴圈內改變條件相關的變數，否則會造成「無窮迴圈」</li>
+</ul>
+<p><strong>無窮迴圈警告：</strong></p>
+<pre class="hljs"><code><div><span class="hljs-keyword">int</span> i = <span class="hljs-number">1</span>;
+<span class="hljs-keyword">while</span> (i &lt;= <span class="hljs-number">5</span>)
+{
+    Console.WriteLine(i);
+    <span class="hljs-comment">// 忘記更新 i，會造成無窮迴圈！</span>
+}
+</div></code></pre>
+<hr>
+<h2 id="while-%E8%BF%B4%E5%9C%88%E5%9F%BA%E6%9C%AC%E7%AF%84%E4%BE%8B">while 迴圈基本範例</h2>
+<p><strong>範例程式工作目的：</strong>
+使用 while 迴圈輸出 1 到 5 的數字。</p>
+<p><strong>需要的物件與步驟：</strong></p>
+<ol>
+<li>在迴圈外宣告計數器變數</li>
+<li>設定 while 的條件</li>
+<li>在迴圈內輸出計數器</li>
+<li>在迴圈內更新計數器（重要！）</li>
+</ol>
+<pre class="hljs"><code><div><span class="hljs-keyword">int</span> i = <span class="hljs-number">1</span>;
+
+<span class="hljs-keyword">while</span> (i &lt;= <span class="hljs-number">5</span>)
+{
+    Console.WriteLine(i);
+    i++;
+}
+
+Console.WriteLine(<span class="hljs-string">"迴圈結束"</span>);
+</div></code></pre>
+<p><strong>執行結果：</strong></p>
+<pre class="hljs"><code><div>1
+2
+3
+4
+5
+迴圈結束
+</div></code></pre>
+<hr>
+<h2 id="while-%E8%BF%B4%E5%9C%88%E7%AF%84%E4%BE%8B%E8%AA%AA%E6%98%8E">while 迴圈範例說明</h2>
+<p><strong>程式說明：</strong></p>
+<ul>
+<li><code>int i = 1</code>：在迴圈外宣告並初始化計數器（與 for 不同）</li>
+<li><code>while (i &lt;= 5)</code>：當 i 小於等於 5 時，繼續執行迴圈</li>
+<li><code>Console.WriteLine(i)</code>：輸出 i 的值</li>
+<li><code>i++</code>：每次迴圈結束前，i 的值加 1（非常重要！）</li>
+</ul>
+<p><strong>詳細執行過程：</strong></p>
+<ul>
+<li>檢查：i = 1，1 &lt;= 5（true），執行迴圈，輸出 1，i 變成 2</li>
+<li>檢查：i = 2，2 &lt;= 5（true），執行迴圈，輸出 2，i 變成 3</li>
+<li>檢查：i = 3，3 &lt;= 5（true），執行迴圈，輸出 3，i 變成 4</li>
+<li>檢查：i = 4，4 &lt;= 5（true），執行迴圈，輸出 4，i 變成 5</li>
+<li>檢查：i = 5，5 &lt;= 5（true），執行迴圈，輸出 5，i 變成 6</li>
+<li>檢查：i = 6，6 &lt;= 5（false），結束迴圈</li>
+</ul>
+<p><strong>重要提醒：</strong></p>
+<ul>
+<li>必須在迴圈外宣告計數器</li>
+<li>必須在迴圈內更新計數器，否則會無窮迴圈</li>
+</ul>
+<hr>
+<h2 id="while-%E8%BF%B4%E5%9C%88%E8%88%87-for-%E8%BF%B4%E5%9C%88%E7%9A%84%E6%AF%94%E8%BC%83">while 迴圈與 for 迴圈的比較</h2>
+<h3 id="for-%E8%BF%B4%E5%9C%88%E6%94%B9%E5%AF%AB%E7%82%BA-while-%E8%BF%B4%E5%9C%88">for 迴圈改寫為 while 迴圈</h3>
+<p><strong>for 迴圈寫法：</strong></p>
+<pre class="hljs"><code><div><span class="hljs-keyword">for</span> (<span class="hljs-keyword">int</span> i = <span class="hljs-number">1</span>; i &lt;= <span class="hljs-number">5</span>; i++)
+{
+    Console.WriteLine(i);
+}
+</div></code></pre>
+<p><strong>while 迴圈寫法：</strong></p>
+<pre class="hljs"><code><div><span class="hljs-keyword">int</span> i = <span class="hljs-number">1</span>;           <span class="hljs-comment">// 初始化</span>
+<span class="hljs-keyword">while</span> (i &lt;= <span class="hljs-number">5</span>)       <span class="hljs-comment">// 條件</span>
+{
+    Console.WriteLine(i);
+    i++;             <span class="hljs-comment">// 遞增</span>
+}
+</div></code></pre>
+<p><strong>說明：</strong></p>
+<ul>
+<li>for 迴圈將「初始化、條件、遞增」放在一起</li>
+<li>while 迴圈將它們分開寫</li>
+<li>兩種寫法的執行結果完全相同</li>
+</ul>
+<hr>
+<h2 id="while-%E8%BF%B4%E5%9C%88%E8%88%87-for-%E8%BF%B4%E5%9C%88%E7%9A%84%E4%BD%BF%E7%94%A8%E6%99%82%E6%A9%9F">while 迴圈與 for 迴圈的使用時機</h2>
+<h3 id="%E6%AF%94%E8%BC%83%E8%A1%A8%E6%A0%BC">比較表格</h3>
+<table>
+<thead>
+<tr>
+<th>特性</th>
+<th>for 迴圈</th>
+<th>while 迴圈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>執行次數</strong></td>
+<td>已知確定的次數</td>
+<td>不確定的次數</td>
+</tr>
+<tr>
+<td><strong>計數器</strong></td>
+<td>自動管理</td>
+<td>需要手動管理</td>
+</tr>
+<tr>
+<td><strong>語法結構</strong></td>
+<td>較緊湊（三部分在一行）</td>
+<td>較分散（需分別處理）</td>
+</tr>
+<tr>
+<td><strong>使用時機</strong></td>
+<td>重複固定次數</td>
+<td>根據條件重複</td>
+</tr>
+<tr>
+<td><strong>典型應用</strong></td>
+<td>陣列遍歷、固定範圍計算</td>
+<td>使用者輸入驗證、條件式循環</td>
+</tr>
+</tbody>
+</table>
+<h3 id="%E9%81%B8%E6%93%87%E5%BB%BA%E8%AD%B0">選擇建議</h3>
+<p><strong>使用 for 迴圈的情況：</strong></p>
+<ul>
+<li>知道要重複幾次（例如：跑 10 次、處理 100 個資料）</li>
+<li>需要計數器來追蹤執行次數</li>
+<li>例如：輸出 1 到 10、計算 1 到 100 的總和、處理陣列元素</li>
+</ul>
+<p><strong>使用 while 迴圈的情況：</strong></p>
+<ul>
+<li>不知道要重複幾次，直到某個條件成立才停止</li>
+<li>根據使用者輸入決定是否繼續</li>
+<li>條件比較複雜，不只是簡單的計數</li>
+<li>例如：持續輸入直到輸入 0、密碼驗證、遊戲主迴圈</li>
+</ul>
+<hr>
+<h2 id="while-%E8%BF%B4%E5%9C%88%E7%9A%84%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A0%85">while 迴圈的注意事項</h2>
+<h3 id="1-%E9%81%BF%E5%85%8D%E7%84%A1%E7%AA%AE%E8%BF%B4%E5%9C%88">1. 避免無窮迴圈</h3>
+<p><strong>錯誤範例（無窮迴圈）：</strong></p>
+<pre class="hljs"><code><div><span class="hljs-keyword">int</span> count = <span class="hljs-number">0</span>;
+<span class="hljs-keyword">while</span> (count &lt; <span class="hljs-number">5</span>)
+{
+    Console.WriteLine(count);
+    <span class="hljs-comment">// 忘記更新 count，會無限執行！</span>
+}
+</div></code></pre>
+<p><strong>正確範例：</strong></p>
+<pre class="hljs"><code><div><span class="hljs-keyword">int</span> count = <span class="hljs-number">0</span>;
+<span class="hljs-keyword">while</span> (count &lt; <span class="hljs-number">5</span>)
+{
+    Console.WriteLine(count);
+    count++;  <span class="hljs-comment">// 記得更新變數！</span>
+}
+</div></code></pre>
+<p><strong>說明：</strong></p>
+<ul>
+<li>如果條件永遠不會變成 false，迴圈會無限執行</li>
+<li>必須在迴圈內改變影響條件的變數</li>
+<li>如果程式卡住不動，可能是進入了無窮迴圈（按 Ctrl+C 停止）</li>
+</ul>
+<hr>
+<h2 id="while-%E8%BF%B4%E5%9C%88%E7%9A%84%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A0%85%E7%BA%8C">while 迴圈的注意事項（續）</h2>
+<h3 id="2-%E5%88%9D%E5%A7%8B%E5%80%BC%E7%9A%84%E8%A8%AD%E5%AE%9A">2. 初始值的設定</h3>
+<p><strong>範例：</strong></p>
+<pre class="hljs"><code><div><span class="hljs-comment">// 錯誤：初始值就不滿足條件</span>
+<span class="hljs-keyword">int</span> i = <span class="hljs-number">10</span>;
+<span class="hljs-keyword">while</span> (i &lt; <span class="hljs-number">5</span>)
+{
+    Console.WriteLine(i);
+    i++;
+}
+<span class="hljs-comment">// 迴圈一次都不會執行</span>
+
+<span class="hljs-comment">// 正確：初始值滿足條件</span>
+<span class="hljs-keyword">int</span> j = <span class="hljs-number">1</span>;
+<span class="hljs-keyword">while</span> (j &lt; <span class="hljs-number">5</span>)
+{
+    Console.WriteLine(j);
+    j++;
+}
+</div></code></pre>
+<p><strong>說明：</strong></p>
+<ul>
+<li>初始值必須讓條件至少成立一次</li>
+<li>如果初始值就不滿足條件，迴圈內的程式碼不會執行</li>
+</ul>
+<hr>
+<h2 id="%E7%B7%B4%E7%BF%92%E9%A1%8C-14%E8%AE%80%E5%8F%96%E6%AD%A3%E6%95%B8%E7%9B%B4%E5%88%B0%E8%BC%B8%E5%85%A5-0">練習題 14：讀取正數直到輸入 0</h2>
+<p><strong>題目說明：</strong>
+讀入一連串的數字，輸入的都是正數，一旦讀到 0 就終止迴圈。
+計算所有輸入數字的總和，並輸出。</p>
+<p><strong>要求：</strong></p>
+<ul>
+<li>使用 while 迴圈</li>
+<li>條件是「輸入不等於 0」</li>
+<li>累加所有輸入的正數</li>
+<li>0 不計入總和</li>
+</ul>
+<p><strong>輸入範例：</strong></p>
+<pre class="hljs"><code><div>請輸入正數（輸入 0 結束）：5
+請輸入正數（輸入 0 結束）：10
+請輸入正數（輸入 0 結束）：8
+請輸入正數（輸入 0 結束）：12
+請輸入正數（輸入 0 結束）：0
+</div></code></pre>
+<p><strong>輸出範例：</strong></p>
+<pre class="hljs"><code><div>總和是：35
+</div></code></pre>
+<hr>
+<h2 id="%E7%B7%B4%E7%BF%92%E9%A1%8C-15%E5%8A%A0%E7%B8%BD%E8%B6%85%E9%81%8E-500-%E5%B0%B1%E5%81%9C%E6%AD%A2">練習題 15：加總超過 500 就停止</h2>
+<p><strong>題目說明：</strong>
+先讓使用者輸入一個正整數 N，代表要輸入幾個數字。
+然後讀取這些數字並累加，但如果總和超過 500 就立即停止輸入。
+輸出最終的總和和實際輸入了幾個數字。</p>
+<p><strong>要求：</strong></p>
+<ul>
+<li>使用 while 迴圈</li>
+<li>條件包含兩個：還有數字要輸入 且 總和未超過 500</li>
+<li>使用計數器記錄輸入的數字個數</li>
+<li>當總和超過 500 時停止</li>
+</ul>
+<p><strong>輸入範例：</strong></p>
+<pre class="hljs"><code><div>請輸入要輸入幾個數字 N：10
+請輸入第 1 個數字：100
+請輸入第 2 個數字：150
+請輸入第 3 個數字：200
+請輸入第 4 個數字：120
+</div></code></pre>
+<p><strong>輸出範例：</strong></p>
+<pre class="hljs"><code><div>總和已超過 500，停止輸入
+實際輸入了 4 個數字
+最終總和：570
+</div></code></pre>
+<hr>
+<h2 id="%E7%B7%B4%E7%BF%92%E9%A1%8C-16%E5%AF%86%E7%A2%BC%E9%A9%97%E8%AD%89">練習題 16：密碼驗證</h2>
+<p><strong>題目說明：</strong>
+不斷要求使用者輸入密碼，直到輸入正確的密碼（3363999）為止。
+如果輸入錯誤，顯示錯誤訊息並要求重新輸入。
+輸入正確後，顯示成功訊息。</p>
+<p><strong>要求：</strong></p>
+<ul>
+<li>使用 while 迴圈</li>
+<li>正確密碼是字串 &quot;3363999&quot;</li>
+<li>密碼錯誤時顯示提示訊息</li>
+<li>密碼正確時結束迴圈並顯示成功訊息</li>
+</ul>
+<p><strong>輸入範例：</strong></p>
+<pre class="hljs"><code><div>請輸入密碼：1234
+密碼錯誤，請重新輸入
+請輸入密碼：5678
+密碼錯誤，請重新輸入
+請輸入密碼：3363999
+</div></code></pre>
+<p><strong>輸出範例：</strong></p>
+<pre class="hljs"><code><div>密碼正確！歡迎使用系統
+</div></code></pre>
+<hr>
+<h2 id="%E7%B7%B4%E7%BF%92%E9%A1%8C-17%E7%AD%89%E5%BE%85%E5%81%9C%E6%AD%A2%E5%91%BD%E4%BB%A4">練習題 17：等待停止命令</h2>
+<p><strong>題目說明：</strong>
+持續接收使用者的輸入，直到使用者輸入特定的停止命令「quit」為止。
+在停止之前，將使用者輸入的每一行內容原封不動地輸出回去。</p>
+<p><strong>要求：</strong></p>
+<ul>
+<li>使用 while 迴圈</li>
+<li>停止命令是 &quot;quit&quot;（不區分大小寫）</li>
+<li>輸入 quit 之前，每次輸入都要回應</li>
+<li>輸入 quit 後顯示結束訊息</li>
+</ul>
+<p><strong>提示：</strong></p>
+<ul>
+<li>使用 <code>input.ToLower()</code> 可以將字串轉為小寫</li>
+<li>這樣可以讓 &quot;quit&quot;、&quot;Quit&quot;、&quot;QUIT&quot; 都能結束程式</li>
+</ul>
+<p><strong>輸入範例：</strong></p>
+<pre class="hljs"><code><div>請輸入指令（輸入 quit 結束）：hello
+你輸入了：hello
+請輸入指令（輸入 quit 結束）：test
+你輸入了：test
+請輸入指令（輸入 quit 結束）：quit
+</div></code></pre>
+<p><strong>輸出範例：</strong></p>
+<pre class="hljs"><code><div>程式結束，謝謝使用！
+</div></code></pre>
+<hr>
+<h2 id="%E7%B7%B4%E7%BF%92%E9%A1%8C-18%E8%A8%88%E7%AE%97%E9%9A%8E%E5%B1%A4%E7%9B%B4%E5%88%B0%E8%B6%85%E9%81%8E-5000">練習題 18：計算階層直到超過 5000</h2>
+<p><strong>題目說明：</strong>
+計算 N 的階層（N! = 1 × 2 × 3 × ... × N），從 N = 1 開始計算。
+持續計算直到階層值大於 5000 為止。
+輸出第一個超過 5000 的階層值，以及對應的 N 值。</p>
+<p><strong>要求：</strong></p>
+<ul>
+<li>使用 while 迴圈</li>
+<li>條件是「階層值小於等於 5000」</li>
+<li>從 1 開始依序計算階層</li>
+<li>當階層值超過 5000 時停止</li>
+<li>輸出 N 的值和對應的階層值</li>
+</ul>
+<p><strong>提示：</strong></p>
+<ul>
+<li>1! = 1</li>
+<li>2! = 1 × 2 = 2</li>
+<li>3! = 1 × 2 × 3 = 6</li>
+<li>4! = 1 × 2 × 3 × 4 = 24</li>
+<li>...持續計算直到超過 5000</li>
+</ul>
+<p><strong>輸出範例：</strong></p>
+<pre class="hljs"><code><div>第一個超過 5000 的階層：
+7! = 5040
+</div></code></pre>
+<hr>
+<h2 id="%E7%B7%B4%E7%BF%92%E9%A1%8C-19%E8%B2%B8%E6%AC%BE%E9%82%84%E6%AC%BE%E6%A8%A1%E6%93%AC">練習題 19：貸款還款模擬</h2>
+<p><strong>題目說明：</strong>
+假設你有 5000 元的貸款，每個月會支付 375 元來還款。
+編寫一個程式來模擬每個月的還款過程，並計算完全還清貸款需要多少個月。</p>
+<p><strong>要求：</strong></p>
+<ul>
+<li>使用 while 迴圈</li>
+<li>初始貸款金額：5000 元</li>
+<li>每月還款金額：375 元</li>
+<li>條件是「貸款餘額大於 0」</li>
+<li>計算還款月數</li>
+<li>顯示每個月的還款過程</li>
+<li>注意最後一個月可能不需要還滿 375 元</li>
+</ul>
+<p><strong>提示：</strong></p>
+<ul>
+<li>如果最後剩餘金額小於 375，只需還剩餘金額即可</li>
+<li>使用計數器記錄月份</li>
+</ul>
+<p><strong>輸出範例：</strong></p>
+<pre class="hljs"><code><div>初始貸款：5000 元
+
+第 1 個月：還款 375 元，剩餘 4625 元
+第 2 個月：還款 375 元，剩餘 4250 元
+第 3 個月：還款 375 元，剩餘 3875 元
+第 4 個月：還款 375 元，剩餘 3500 元
+第 5 個月：還款 375 元，剩餘 3125 元
+第 6 個月：還款 375 元，剩餘 2750 元
+第 7 個月：還款 375 元，剩餘 2375 元
+第 8 個月：還款 375 元，剩餘 2000 元
+第 9 個月：還款 375 元，剩餘 1625 元
+第 10 個月：還款 375 元，剩餘 1250 元
+第 11 個月：還款 375 元，剩餘 875 元
+第 12 個月：還款 375 元，剩餘 500 元
+第 13 個月：還款 375 元，剩餘 125 元
+第 14 個月：還款 125 元，剩餘 0 元
+
+貸款已還清！總共花了 14 個月
+</div></code></pre>
+<hr>
+<h2 id="%E7%B8%BD%E7%B5%90%E6%B5%81%E7%A8%8B%E6%8E%A7%E5%88%B6%E9%87%8D%E9%BB%9E%E5%9B%9E%E9%A1%A7">總結：流程控制重點回顧</h2>
+<h3 id="%E9%97%9C%E9%8D%B5%E6%A6%82%E5%BF%B5%E5%9B%9E%E9%A1%A7">關鍵概念回顧</h3>
+<p><strong>1. 選擇結構：if-else</strong></p>
+<ul>
+<li><strong>if</strong>：單一條件判斷</li>
+<li><strong>if-else</strong>：二選一的情況</li>
+<li><strong>if-else if-else</strong>：多重條件判斷</li>
+</ul>
+<p><strong>2. 選擇結構：switch-case</strong></p>
+<ul>
+<li>適合判斷一個變數是否等於多個特定值</li>
+<li>每個 case 結束時要有 break</li>
+<li>使用 default 處理其他情況</li>
+<li>可用於數字、字串、字元等型別</li>
+</ul>
+<p><strong>3. 迴圈結構：for 迴圈</strong></p>
+<ul>
+<li>適合已知執行次數的重複工作</li>
+<li>三個部分：初始化、條件、遞增</li>
+<li>可以搭配條件判斷使用</li>
+<li>巢狀迴圈：用於二維資料或複雜重複結構</li>
+</ul>
+<p><strong>4. 迴圈結構：while 迴圈</strong></p>
+<ul>
+<li>適合未知執行次數的重複工作</li>
+<li>只有條件判斷，初始化和遞增需要手動處理</li>
+<li>典型應用：使用者輸入驗證、條件式循環</li>
+<li>注意避免無窮迴圈</li>
+</ul>
+<p><strong>5. 選擇使用時機</strong></p>
+<ul>
+<li><strong>使用 if-else</strong>：需要範圍判斷、複雜條件、使用 &gt;, &lt;, &gt;= 等運算子</li>
+<li><strong>使用 switch-case</strong>：判斷等於特定值、選單系統、狀態判斷</li>
+<li><strong>使用 for 迴圈</strong>：已知重複次數、陣列處理、計數相關操作</li>
+<li><strong>使用 while 迴圈</strong>：未知重複次數、根據條件決定是否繼續、使用者輸入控制</li>
+</ul>
+<p><strong>6. 重要原則</strong></p>
+<ul>
+<li>選擇結構：條件必須是布林值（true 或 false）</li>
+<li>for 迴圈：注意初始值、終止條件、計數器變化</li>
+<li>while 迴圈：必須在迴圈內改變條件相關變數，避免無窮迴圈</li>
+<li>巢狀結構：外層每執行一次，內層完整執行一輪</li>
+</ul>
+<p><strong>7. 常用運算子</strong></p>
+<ul>
+<li><strong>比較運算子</strong>：<code>==</code>、<code>!=</code>、<code>&gt;</code>、<code>&lt;</code>、<code>&gt;=</code>、<code>&lt;=</code></li>
+<li><strong>邏輯運算子</strong>：<code>&amp;&amp;</code>（且）、<code>||</code>（或）、<code>!</code>（非）</li>
+<li><strong>遞增遞減</strong>：<code>++</code>（加 1）、<code>--</code>（減 1）、<code>+=</code>（累加）、<code>-=</code>（累減）</li>
+</ul>
+<p>透過大量練習，您將能夠熟練運用選擇結構和迴圈結構來控制程式流程！</p>
+
+<style>
+.code-copy-btn {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  background: #007acc;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 1em;
+  cursor: pointer;
+  z-index: 10;
+  opacity: 0.85;
+  transition: opacity 0.2s;
+}
+.code-copy-btn:hover {
+  opacity: 1;
+  background: #005fa3;
+}
+.code-block-wrapper {
+  position: relative;
+}
+</style>
+<script>
+function addCopyButtons() {
+  document.querySelectorAll('pre').forEach(function(pre) {
+    // 避免重複加按鈕
+    if (pre.parentElement.classList.contains('code-block-wrapper')) return;
+    var wrapper = document.createElement('div');
+    wrapper.className = 'code-block-wrapper';
+    pre.parentNode.insertBefore(wrapper, pre);
+    wrapper.appendChild(pre);
+
+    var btn = document.createElement('button');
+    btn.className = 'code-copy-btn';
+    btn.title = '複製程式碼';
+    btn.innerHTML = '📝 複製程式碼';
+    btn.onclick = function() {
+      var code = pre.innerText;
+      navigator.clipboard.writeText(code).then(function() {
+        btn.innerHTML = '✅ 已複製';
+        setTimeout(function(){ btn.innerHTML = '📝 複製程式碼'; }, 1200);
+      });
+    };
+    wrapper.appendChild(btn);
+  });
+}
+window.addEventListener('DOMContentLoaded', addCopyButtons);
+</script>
+</body>
+</html>
